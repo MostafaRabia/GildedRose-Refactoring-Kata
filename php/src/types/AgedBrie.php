@@ -15,10 +15,6 @@ class AgedBrie implements ItemInterface
 
     private function handleAgedBrie(Item $item): void
     {
-        if ($item->name != 'Aged Brie') {
-            return;
-        }
-
         $this->handleQuality($item);
         $this->handleSellIn($item);
     }
