@@ -16,11 +16,7 @@ class NormalItem implements ItemInterface
 
     private function handleQuality(): void
     {
-        if ($this->item->quality >= 50) {
-            return;
-        }
-
-        if ($this->item->quality <= 0) {
+        if ($this->item->quality >= 50 || $this->item->quality <= 0) {
             return;
         }
 
