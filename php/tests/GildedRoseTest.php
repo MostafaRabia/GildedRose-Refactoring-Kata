@@ -18,11 +18,19 @@ class GildedRoseTest extends TestCase
         $this->assertSame('foo', $items[0]->name);
     }
 
-    public function testConjured(): void
+    public function testConjuredSellInMoreThan0(): void
     {
         $items = [new Item('Conjured Mana Cake', 3, 6)];
         $gildedRose = new GildedRose($items);
         $gildedRose->updateQuality();
         $this->assertSame(4, $items[0]->quality);
+    }
+
+    public function testConjuredSellInLessThan0(): void
+    {
+        $items = [new Item('Conjured Mana Cake', 0, 6)];
+        $gildedRose = new GildedRose($items);
+        $gildedRose->updateQuality();
+        $this->assertSame(2, $items[0]->quality);
     }
 }
