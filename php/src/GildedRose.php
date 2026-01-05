@@ -100,6 +100,10 @@ final class GildedRose
             return;
         }
 
+        if ($item->quality <= 0) {
+            return;
+        }
+
         $item->quality = $item->quality - 1;
     }
 }
