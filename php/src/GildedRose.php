@@ -61,9 +61,7 @@ final class GildedRose
         }
 
         if ($item->name == 'Aged Brie') {
-            if ($item->quality < 50) {
-                $item->quality = $item->quality + 1;
-            }
+            $this->handleAgedBrieSellIn($item);
         } else if ($item->name == 'Backstage passes to a TAFKAL80ETC concert') {
             $item->quality = $item->quality - $item->quality;
         } else if ($item->quality > 0) {
@@ -74,5 +72,12 @@ final class GildedRose
     private function isSlufuras(Item $item): bool
     {
         return $item->name == 'Sulfuras, Hand of Ragnaros';
+    }
+
+    private function handleAgedBrieSellIn(Item $item): void
+    {
+        if ($item->quality < 50) {
+            $item->quality = $item->quality + 1;
+        }
     }
 }
