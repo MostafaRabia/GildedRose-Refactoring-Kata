@@ -35,13 +35,9 @@ final class GildedRose
             return;
         }
 
-        if ($item->name != 'Aged Brie' and $item->name != 'Backstage passes to a TAFKAL80ETC concert') {
-            $this->handleNormalItemsQuality($item);
-        } else {
-            $this->handleAgedBrieQuality($item);
-
-            $this->handleBackstageQuality($item);
-        }
+        $this->handleNormalItemsQuality($item);
+        $this->handleAgedBrieQuality($item);
+        $this->handleBackstageQuality($item);
     }
 
     private function isSlufuras(Item $item): bool
