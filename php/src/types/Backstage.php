@@ -16,15 +16,11 @@ class Backstage implements ItemInterface
 
     private function handleQuality(): void
     {
-        $qualityIncrease = 1;
-
-        if ($this->item->sellIn <= 5) {
-            $qualityIncrease += 1;
-        }
-
-        if ($this->item->sellIn <= 10) {
-            $qualityIncrease += 1;
-        }
+        $qualityIncrease = match (true) {
+            $this->item->sellIn <= 5 => 3,
+            $this->item->sellIn <= 10 => 2,
+            default => 1,
+        };
 
         $this->item->quality = min(50, $this->item->quality + $qualityIncrease);
     }
