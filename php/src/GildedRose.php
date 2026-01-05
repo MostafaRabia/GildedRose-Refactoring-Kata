@@ -21,19 +21,14 @@ final class GildedRose
                 continue;
             }
 
-            $this->handleQuality($item);
+            $this->handleNormalItemsQuality($item);
+            $this->handleAgedBrieQuality($item);
+            $this->handleBackstageQuality($item);
 
             $this->handleAgedBrieSellIn($item);
             $this->handleBackstageSellIn($item);
             $this->handleNormalItemsSellIn($item);
         }
-    }
-
-    private function handleQuality(Item $item): void
-    {
-        $this->handleNormalItemsQuality($item);
-        $this->handleAgedBrieQuality($item);
-        $this->handleBackstageQuality($item);
     }
 
     private function isSlufuras(Item $item): bool
