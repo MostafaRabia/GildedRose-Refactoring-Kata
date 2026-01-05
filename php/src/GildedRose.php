@@ -31,10 +31,6 @@ final class GildedRose
 
     private function handleQuality(Item $item): void
     {
-        if ($item->quality >= 50) {
-            return;
-        }
-
         $this->handleNormalItemsQuality($item);
         $this->handleAgedBrieQuality($item);
         $this->handleBackstageQuality($item);
@@ -102,6 +98,10 @@ final class GildedRose
             return;
         }
 
+        if ($item->quality >= 50) {
+            return;
+        }
+
         if ($item->quality > 0) {
             $item->quality = $item->quality - 1;
         }
@@ -110,6 +110,10 @@ final class GildedRose
     private function handleBackstageQuality(Item $item): void
     {
         if ($item->name != 'Backstage passes to a TAFKAL80ETC concert') {
+            return;
+        }
+
+        if ($item->quality >= 50) {
             return;
         }
 
@@ -127,6 +131,10 @@ final class GildedRose
     private function handleAgedBrieQuality(Item $item)
     {
         if ($item->name != 'Aged Brie') {
+            return;
+        }
+
+        if ($item->quality >= 50) {
             return;
         }
 
