@@ -56,6 +56,10 @@ final class GildedRose
 
     private function handleNormalItems(Item $item): void
     {
+        if ($item->name == 'Aged Brie' or $item->name == 'Backstage passes to a TAFKAL80ETC concert') {
+            return;
+        }
+
         $this->handleNormalItemsQuality($item);
         $this->handleNormalItemsSellIn($item);
     }
@@ -112,10 +116,6 @@ final class GildedRose
 
     private function handleNormalItemsSellIn(Item $item): void
     {
-        if ($item->name == 'Aged Brie' or $item->name == 'Backstage passes to a TAFKAL80ETC concert') {
-            return;
-        }
-
         $item->sellIn = $item->sellIn - 1;
 
         if ($item->quality <= 0) {
@@ -131,10 +131,6 @@ final class GildedRose
 
     private function handleNormalItemsQuality(Item $item): void
     {
-        if ($item->name == 'Aged Brie' or $item->name == 'Backstage passes to a TAFKAL80ETC concert') {
-            return;
-        }
-
         if ($item->quality >= 50) {
             return;
         }
