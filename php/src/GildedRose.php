@@ -65,7 +65,7 @@ final class GildedRose
         } else if ($item->name == 'Backstage passes to a TAFKAL80ETC concert') {
             $this->handleBackstageSellIn($item);
         } else if ($item->quality > 0) {
-            $item->quality = $item->quality - 1;
+            $this->handleNormalItems($item);
         }
     }
 
@@ -92,5 +92,10 @@ final class GildedRose
         }
 
         $item->quality = $item->quality - $item->quality;
+    }
+
+    private function handleNormalItems(Item $item): void
+    {
+        $item->quality = $item->quality - 1;
     }
 }
