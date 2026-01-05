@@ -114,6 +114,10 @@ final class GildedRose
 
     private function handleNormalItemsQuality(Item $item): void
     {
+        if ($item->name == 'Aged Brie' or $item->name == 'Backstage passes to a TAFKAL80ETC concert') {
+            return;
+        }
+
         if ($item->quality > 0) {
             $item->quality = $item->quality - 1;
         }
