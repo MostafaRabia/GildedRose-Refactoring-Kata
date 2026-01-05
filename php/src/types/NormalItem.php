@@ -6,6 +6,8 @@ use GildedRose\Item;
 
 class NormalItem implements ItemInterface
 {
+    const QUALITY_LIMIT = 50;
+
     public function __construct(private Item $item) {}
 
     public function handle(): void
@@ -16,7 +18,7 @@ class NormalItem implements ItemInterface
 
     private function handleQuality(): void
     {
-        if ($this->item->quality >= 50 || $this->item->quality <= 0) {
+        if ($this->item->quality >= self::QUALITY_LIMIT || $this->item->quality <= 0) {
             return;
         }
 
