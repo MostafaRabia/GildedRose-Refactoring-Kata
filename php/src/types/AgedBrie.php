@@ -19,11 +19,11 @@ class AgedBrie implements ItemInterface
             return;
         }
 
-        $this->handleAgedBrieQuality($item);
-        $this->handleAgedBrieSellIn($item);
+        $this->handleQuality($item);
+        $this->handleSellIn($item);
     }
 
-    private function handleAgedBrieQuality(Item $item): void
+    private function handleQuality(Item $item): void
     {
         if ($item->quality >= 50) {
             return;
@@ -32,7 +32,7 @@ class AgedBrie implements ItemInterface
         $item->quality = $item->quality + 1;
     }
 
-    private function handleAgedBrieSellIn(Item $item): void
+    private function handleSellIn(Item $item): void
     {
         $item->sellIn = $item->sellIn - 1;
 
