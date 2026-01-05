@@ -1,0 +1,38 @@
+<?php
+
+namespace GildedRose\types;
+
+use GildedRose\Item;
+
+class Backstage implements ItemInterface
+{
+    public function __construct(private Item $item) {}
+
+    public function handle(): void
+    {
+        $this->handleQuality();
+        $this->handleSellIn();
+    }
+
+    private function handleQuality(): void
+    {
+        $qualityIncrease = match (true) {
+            $this->item->sellIn <= 5 => 3,
+            $this->item->sellIn <= 10 => 2,
+            default => 1,
+        };
+
+        $this->item->quality = min(50, $this->item->quality + $qualityIncrease);
+    }
+
+    private function handleSellIn(): void
+    {
+        $this->item->sellIn = $this->item->sellIn - 1;
+
+        if ($this->item->sellIn >= 0) {
+            return;
+        }
+
+        $this->item->quality = 0;
+    }
+}
