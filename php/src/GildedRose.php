@@ -38,7 +38,7 @@ final class GildedRose
         if ($item->name != 'Aged Brie' and $item->name != 'Backstage passes to a TAFKAL80ETC concert') {
             $this->handleNormalItemsQuality($item);
         } else {
-            $item->quality = $item->quality + 1;
+            $this->updateQualityByOne($item);
 
             $this->handleBackstageQuality($item);
         }
@@ -124,5 +124,10 @@ final class GildedRose
         if ($item->sellIn < 6 && $item->quality < 50) {
             $item->quality = $item->quality + 1;
         }
+    }
+
+    private function updateQualityByOne(Item $item): void
+    {
+        $item->quality = $item->quality + 1;
     }
 }
