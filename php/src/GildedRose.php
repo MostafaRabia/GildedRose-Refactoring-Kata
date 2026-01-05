@@ -17,15 +17,8 @@ final class GildedRose
     public function updateQuality(): void
     {
         foreach ($this->items as $item) {
-            if ($this->isSlufuras($item)) {
-                continue;
-            }
-
-            $this->handleAgedBrie($item);
-
-            $this->handleBackstage($item);
-
-            $this->handleNormalItems($item);
+            $type = TypeResolver::resolve($item);
+            $type->handle();
         }
     }
 
