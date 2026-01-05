@@ -10,13 +10,8 @@ class NormalItem implements ItemInterface
 
     public function handle(): void
     {
-        $this->handleNormalItems($this->item);
-    }
-
-    private function handleNormalItems(Item $item): void
-    {
-        $this->handleNormalItemsQuality($item);
-        $this->handleNormalItemsSellIn($item);
+        $this->handleNormalItemsQuality($this->item);
+        $this->handleNormalItemsSellIn($this->item);
     }
 
     private function handleNormalItemsQuality(Item $item): void
