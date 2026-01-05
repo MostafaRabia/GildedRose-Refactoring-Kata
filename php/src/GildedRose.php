@@ -17,7 +17,7 @@ final class GildedRose
     public function updateQuality(): void
     {
         foreach ($this->items as $item) {
-            if (!$this->isNotSlufuras($item)) {
+            if ($this->isSlufuras($item)) {
                 continue;
             }
 
@@ -73,8 +73,8 @@ final class GildedRose
         }
     }
 
-    private function isNotSlufuras(Item $item): bool
+    private function isSlufuras(Item $item): bool
     {
-        return $item->name != 'Sulfuras, Hand of Ragnaros';
+        return $item->name == 'Sulfuras, Hand of Ragnaros';
     }
 }
