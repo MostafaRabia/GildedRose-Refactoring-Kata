@@ -63,7 +63,7 @@ final class GildedRose
         if ($item->name == 'Aged Brie') {
             $this->handleAgedBrieSellIn($item);
         } else if ($item->name == 'Backstage passes to a TAFKAL80ETC concert') {
-            $item->quality = $item->quality - $item->quality;
+            $this->handleBackstageSellIn($item);
         } else if ($item->quality > 0) {
             $item->quality = $item->quality - 1;
         }
@@ -83,5 +83,10 @@ final class GildedRose
         if ($item->quality < 50) {
             $item->quality = $item->quality + 1;
         }
+    }
+
+    private function handleBackstageSellIn(Item $item): void
+    {
+        $item->quality = $item->quality - $item->quality;
     }
 }
