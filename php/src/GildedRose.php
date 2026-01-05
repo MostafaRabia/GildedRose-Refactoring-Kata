@@ -56,10 +56,6 @@ final class GildedRose
     {
         $item->sellIn = $item->sellIn - 1;
 
-        if ($item->sellIn >= 0) {
-            return;
-        }
-
         $this->handleAgedBrieSellIn($item);
         $this->handleBackstageSellIn($item);
         $this->handleNormalItemsSellIn($item);
@@ -76,6 +72,10 @@ final class GildedRose
             return;
         }
 
+        if ($item->sellIn >= 0) {
+            return;
+        }
+
         if ($item->quality < 50) {
             $item->quality = $item->quality + 1;
         }
@@ -84,6 +84,10 @@ final class GildedRose
     private function handleBackstageSellIn(Item $item): void
     {
         if ($item->name != 'Backstage passes to a TAFKAL80ETC concert') {
+            return;
+        }
+
+        if ($item->sellIn >= 0) {
             return;
         }
 
@@ -97,6 +101,10 @@ final class GildedRose
         }
 
         if ($item->quality <= 0) {
+            return;
+        }
+
+        if ($item->sellIn >= 0) {
             return;
         }
 
