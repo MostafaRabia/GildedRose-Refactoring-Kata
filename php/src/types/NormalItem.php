@@ -15,10 +15,6 @@ class NormalItem implements ItemInterface
 
     private function handleNormalItems(Item $item): void
     {
-        if ($item->name == 'Aged Brie' or $item->name == 'Backstage passes to a TAFKAL80ETC concert') {
-            return;
-        }
-
         $this->handleNormalItemsQuality($item);
         $this->handleNormalItemsSellIn($item);
     }
