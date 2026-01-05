@@ -84,7 +84,7 @@ final class GildedRose
         if ($item->quality >= 50) {
             return;
         }
-        
+
         $item->quality = $item->quality + 1;
     }
 
@@ -142,5 +142,10 @@ final class GildedRose
         }
 
         $item->quality = $item->quality - 1;
+    }
+
+    private function isConjured(Item $item): bool
+    {
+        return $item->name == 'Conjured Mana Cake';
     }
 }
