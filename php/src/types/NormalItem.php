@@ -24,7 +24,7 @@ class NormalItem implements ItemInterface
             return;
         }
 
-        $this->item->quality = max(0, $this->item->quality - 1);
+        $this->item->quality = $this->item->quality - 1;
     }
 
     private function handleSellIn(): void
@@ -39,6 +39,6 @@ class NormalItem implements ItemInterface
             return;
         }
 
-        $this->item->quality = max(0, $this->item->quality - 1);
+        $this->item->quality = $this->item->quality - 1;
     }
 }
