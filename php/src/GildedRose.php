@@ -117,7 +117,7 @@ final class GildedRose
             return;
         }
 
-        $this->updateQualityByOne($item);
+        $item->quality = $item->quality + 1;
 
         if ($item->sellIn < 11 && $item->quality < 50) {
             $item->quality = $item->quality + 1;
@@ -128,17 +128,12 @@ final class GildedRose
         }
     }
 
-    private function updateQualityByOne(Item $item): void
-    {
-        $item->quality = $item->quality + 1;
-    }
-
     private function handleAgedBrieQuality(Item $item)
     {
         if ($item->name != 'Aged Brie') {
             return;
         }
 
-        $this->updateQualityByOne($item);
+        $item->quality = $item->quality + 1;
     }
 }
