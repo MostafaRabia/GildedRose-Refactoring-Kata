@@ -151,7 +151,7 @@ final class GildedRose
 
     private function downgradeQuality(Item $item): void
     {
-        $item->quality = $item->quality - $this->downgradeFactor($item);
+        $item->quality = max(0, $item->quality - $this->downgradeFactor($item));
     }
 
     private function downgradeFactor(Item $item): int
