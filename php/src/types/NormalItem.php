@@ -10,11 +10,11 @@ class NormalItem implements ItemInterface
 
     public function handle(): void
     {
-        $this->handleNormalItemsQuality();
-        $this->handleNormalItemsSellIn();
+        $this->handleQuality();
+        $this->handleSellIn();
     }
 
-    private function handleNormalItemsQuality(): void
+    private function handleQuality(): void
     {
         if ($this->item->quality >= 50) {
             return;
@@ -27,7 +27,7 @@ class NormalItem implements ItemInterface
         $this->downgradeQuality();
     }
 
-    private function handleNormalItemsSellIn(): void
+    private function handleSellIn(): void
     {
         $this->item->sellIn = $this->item->sellIn - 1;
 
