@@ -22,11 +22,15 @@ class Backstage implements ItemInterface
 
         $this->item->quality = $this->item->quality + 1;
 
-        if ($this->item->sellIn < 11 && $this->item->quality < 50) {
+        if ($this->item->quality >= 50) {
+            return;
+        }
+
+        if ($this->item->sellIn < 11) {
             $this->item->quality = $this->item->quality + 1;
         }
 
-        if ($this->item->sellIn < 6 && $this->item->quality < 50) {
+        if ($this->item->sellIn < 6) {
             $this->item->quality = $this->item->quality + 1;
         }
     }
