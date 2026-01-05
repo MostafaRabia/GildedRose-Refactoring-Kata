@@ -87,6 +87,10 @@ final class GildedRose
 
     private function handleBackstageSellIn(Item $item): void
     {
+        if ($item->name != 'Backstage passes to a TAFKAL80ETC concert') {
+            return;
+        }
+
         $item->quality = $item->quality - $item->quality;
     }
 }
