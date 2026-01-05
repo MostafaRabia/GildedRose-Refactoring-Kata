@@ -10,11 +10,11 @@ class Backstage implements ItemInterface
 
     public function handle(): void
     {
-        $this->handleBackstageQuality();
-        $this->handleBackstageSellIn();
+        $this->handleQuality();
+        $this->handleSellIn();
     }
 
-    private function handleBackstageQuality(): void
+    private function handleQuality(): void
     {
         if ($this->item->quality >= 50) {
             return;
@@ -31,7 +31,7 @@ class Backstage implements ItemInterface
         }
     }
 
-    private function handleBackstageSellIn(): void
+    private function handleSellIn(): void
     {
         $this->item->sellIn = $this->item->sellIn - 1;
 
