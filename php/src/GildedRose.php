@@ -81,9 +81,11 @@ final class GildedRose
             return;
         }
 
-        if ($item->quality < 50) {
-            $item->quality = $item->quality + 1;
+        if ($item->quality >= 50) {
+            return;
         }
+        
+        $item->quality = $item->quality + 1;
     }
 
     private function handleBackstageQuality(Item $item): void
