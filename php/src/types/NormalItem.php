@@ -24,7 +24,7 @@ class NormalItem implements ItemInterface
             return;
         }
 
-        $this->item->quality = max(0, $this->item->quality - $this->downgradeFactor());
+        $this->item->quality = max(0, $this->item->quality - 1);
     }
 
     private function handleSellIn(): void
@@ -39,16 +39,6 @@ class NormalItem implements ItemInterface
             return;
         }
 
-        $this->item->quality = max(0, $this->item->quality - $this->downgradeFactor());
-    }
-
-    private function isConjured(): bool
-    {
-        return $this->item->name == 'Conjured Mana Cake';
-    }
-
-    private function downgradeFactor(): int
-    {
-        return $this->isConjured() ? 2 : 1;
+        $this->item->quality = max(0, $this->item->quality - 1);
     }
 }
