@@ -126,7 +126,7 @@ final class GildedRose
             return;
         }
 
-        $item->quality = $item->quality - 1;
+        $this->downgradeQuality($item);
     }
 
     private function handleNormalItemsSellIn(Item $item): void
@@ -141,11 +141,16 @@ final class GildedRose
             return;
         }
 
-        $item->quality = $item->quality - 1;
+        $this->downgradeQuality($item);
     }
 
     private function isConjured(Item $item): bool
     {
         return $item->name == 'Conjured Mana Cake';
+    }
+
+    private function downgradeQuality(Item $item): void
+    {
+        $item->quality = $item->quality - 1;
     }
 }
