@@ -6,6 +6,6 @@ class Sulfuras implements ItemInterface
 {
     public function handle(): void
     {
-        // TODO: Implement handle() method.
+        return; // The king of items
     }
 }
