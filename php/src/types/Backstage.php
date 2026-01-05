@@ -33,6 +33,6 @@ class Backstage implements ItemInterface
             return;
         }
 
-        $this->item->quality = $this->item->quality - $this->item->quality;
+        $this->item->quality = 0;
     }
 }
