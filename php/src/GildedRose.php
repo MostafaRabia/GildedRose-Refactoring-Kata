@@ -153,4 +153,9 @@ final class GildedRose
     {
         $item->quality = $item->quality - 1;
     }
+
+    private function downgradeFactor(Item $item): int
+    {
+        return $this->isConjured($item) ? 2 : 1;
+    }
 }
