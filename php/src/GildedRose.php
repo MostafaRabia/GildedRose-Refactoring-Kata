@@ -36,6 +36,10 @@ final class GildedRose
 
     private function handleAgedBrie(Item $item): void
     {
+        if ($item->name != 'Aged Brie') {
+            return;
+        }
+
         $this->handleAgedBrieQuality($item);
         $this->handleAgedBrieSellIn($item);
     }
@@ -54,10 +58,6 @@ final class GildedRose
 
     private function handleAgedBrieSellIn(Item $item): void
     {
-        if ($item->name != 'Aged Brie') {
-            return;
-        }
-
         $item->sellIn = $item->sellIn - 1;
 
         if ($item->sellIn >= 0) {
@@ -71,10 +71,6 @@ final class GildedRose
 
     private function handleAgedBrieQuality(Item $item)
     {
-        if ($item->name != 'Aged Brie') {
-            return;
-        }
-
         if ($item->quality >= 50) {
             return;
         }
