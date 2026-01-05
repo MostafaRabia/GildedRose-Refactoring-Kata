@@ -36,7 +36,9 @@ final class GildedRose
                 $item->quality = $item->quality - 1;
             }
         } else {
-            if ($item->quality < 50) {
+            if ($item->quality >= 50) {
+                return;
+            } else {
                 $item->quality = $item->quality + 1;
                 if ($item->name == 'Backstage passes to a TAFKAL80ETC concert') {
                     if ($item->sellIn < 11) {
