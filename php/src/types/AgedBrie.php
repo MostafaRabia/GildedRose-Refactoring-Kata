@@ -6,6 +6,8 @@ use GildedRose\Item;
 
 class AgedBrie implements ItemInterface
 {
+    const QUALITY_LIMIT = 50;
+
     public function __construct(private Item $item) {}
 
     public function handle(): void
@@ -40,6 +42,6 @@ class AgedBrie implements ItemInterface
 
     private function isQualityLimitExceeded(): bool
     {
-        return $this->item->quality >= 50;
+        return $this->item->quality >= self::QUALITY_LIMIT;
     }
 }
