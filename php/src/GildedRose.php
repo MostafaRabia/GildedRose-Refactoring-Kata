@@ -31,13 +31,13 @@ final class GildedRose
 
     private function handleQuality(Item $item): void
     {
+        if ($item->quality >= 50) {
+            return;
+        }
+
         if ($item->name != 'Aged Brie' and $item->name != 'Backstage passes to a TAFKAL80ETC concert') {
             $this->handleNormalItemsQuality($item);
         } else {
-            if ($item->quality >= 50) {
-                return;
-            }
-
             $item->quality = $item->quality + 1;
 
             $this->handleBackstageQuality($item);
