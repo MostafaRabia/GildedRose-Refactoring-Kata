@@ -23,7 +23,7 @@ class AgedBrie implements ItemInterface
         $this->handleAgedBrieSellIn($item);
     }
 
-    private function handleAgedBrieQuality(Item $item)
+    private function handleAgedBrieQuality(Item $item): void
     {
         if ($item->quality >= 50) {
             return;
