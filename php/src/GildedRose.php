@@ -76,6 +76,10 @@ final class GildedRose
 
     private function handleAgedBrieSellIn(Item $item): void
     {
+        if ($item->name != 'Aged Brie') {
+            return;
+        }
+
         if ($item->quality < 50) {
             $item->quality = $item->quality + 1;
         }
