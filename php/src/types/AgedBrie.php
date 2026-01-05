@@ -16,7 +16,7 @@ class AgedBrie implements ItemInterface
 
     private function handleQuality(): void
     {
-        if ($this->item->quality >= 50) {
+        if ($this->isQualityLimitExceeded()) {
             return;
         }
 
@@ -31,10 +31,15 @@ class AgedBrie implements ItemInterface
             return;
         }
 
-        if ($this->item->quality >= 50) {
+        if ($this->isQualityLimitExceeded()) {
             return;
         }
 
         $this->item->quality = $this->item->quality + 1;
+    }
+
+    private function isQualityLimitExceeded(): bool
+    {
+        return $this->item->quality >= 50;
     }
 }
