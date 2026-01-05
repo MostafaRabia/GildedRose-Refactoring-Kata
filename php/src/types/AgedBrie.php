@@ -10,13 +10,8 @@ class AgedBrie implements ItemInterface
 
     public function handle(): void
     {
-        $this->handleAgedBrie($this->item);
-    }
-
-    private function handleAgedBrie(Item $item): void
-    {
-        $this->handleQuality($item);
-        $this->handleSellIn($item);
+        $this->handleQuality($this->item);
+        $this->handleSellIn($this->item);
     }
 
     private function handleQuality(Item $item): void
