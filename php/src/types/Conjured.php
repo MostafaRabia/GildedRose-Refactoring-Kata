@@ -2,11 +2,14 @@
 
 namespace GildedRose\types;
 
+use GildedRose\Item;
+
 class Conjured implements ItemInterface
 {
+    public function __construct(private Item $item) {}
 
     public function handle(): void
     {
-        // TODO: Implement handle() method.
+        (new NormalItem($this->item))->handle();
     }
 }
