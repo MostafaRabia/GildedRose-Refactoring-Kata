@@ -40,6 +40,8 @@ final class GildedRose
         } else {
             $this->updateQualityByOne($item);
 
+            $this->handleAgedBrieQuality($item);
+
             $this->handleBackstageQuality($item);
         }
     }
@@ -129,5 +131,9 @@ final class GildedRose
     private function updateQualityByOne(Item $item): void
     {
         $item->quality = $item->quality + 1;
+    }
+
+    private function handleAgedBrieQuality(Item $item)
+    {
     }
 }
