@@ -15,10 +15,6 @@ class Backstage implements ItemInterface
 
     private function handleBackstage(Item $item): void
     {
-        if ($item->name != 'Backstage passes to a TAFKAL80ETC concert') {
-            return;
-        }
-
         $this->handleBackstageQuality($item);
         $this->handleBackstageSellIn($item);
     }
