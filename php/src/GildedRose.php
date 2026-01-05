@@ -27,7 +27,7 @@ final class GildedRose
     {
         if ($item->name != 'Aged Brie' and $item->name != 'Backstage passes to a TAFKAL80ETC concert') {
             if ($item->quality > 0) {
-                if ($item->name != 'Sulfuras, Hand of Ragnaros') {
+                if ($this->isNotSlufuras($item)) {
                     $item->quality = $item->quality - 1;
                 }
             }
@@ -52,7 +52,7 @@ final class GildedRose
 
     private function handleSellIn(Item $item): void
     {
-        if ($item->name != 'Sulfuras, Hand of Ragnaros') {
+        if ($this->isNotSlufuras($item)) {
             $item->sellIn = $item->sellIn - 1;
         }
 
@@ -60,7 +60,7 @@ final class GildedRose
             if ($item->name != 'Aged Brie') {
                 if ($item->name != 'Backstage passes to a TAFKAL80ETC concert') {
                     if ($item->quality > 0) {
-                        if ($item->name != 'Sulfuras, Hand of Ragnaros') {
+                        if ($this->isNotSlufuras($item)) {
                             $item->quality = $item->quality - 1;
                         }
                     }
@@ -73,5 +73,10 @@ final class GildedRose
                 }
             }
         }
+    }
+
+    private function isNotSlufuras(Item $item): bool
+    {
+        return $item->name != 'Sulfuras, Hand of Ragnaros';
     }
 }
