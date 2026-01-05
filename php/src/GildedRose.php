@@ -54,13 +54,6 @@ final class GildedRose
         }
     }
 
-    private function handleSellIn(Item $item): void
-    {
-        $this->handleAgedBrieSellIn($item);
-        $this->handleBackstageSellIn($item);
-        $this->handleNormalItemsSellIn($item);
-    }
-
     private function isSlufuras(Item $item): bool
     {
         return $item->name == 'Sulfuras, Hand of Ragnaros';
