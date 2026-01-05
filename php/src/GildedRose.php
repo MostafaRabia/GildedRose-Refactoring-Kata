@@ -21,12 +21,13 @@ final class GildedRose
                 continue;
             }
 
-            $this->handleNormalItemsQuality($item);
             $this->handleAgedBrieQuality($item);
-            $this->handleBackstageQuality($item);
-
             $this->handleAgedBrieSellIn($item);
+
+            $this->handleBackstageQuality($item);
             $this->handleBackstageSellIn($item);
+
+            $this->handleNormalItemsQuality($item);
             $this->handleNormalItemsSellIn($item);
         }
     }
