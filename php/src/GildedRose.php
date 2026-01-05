@@ -34,6 +34,24 @@ final class GildedRose
         return $item->name == 'Sulfuras, Hand of Ragnaros';
     }
 
+    private function handleAgedBrie(Item $item): void
+    {
+        $this->handleAgedBrieQuality($item);
+        $this->handleAgedBrieSellIn($item);
+    }
+
+    private function handleBackstage(Item $item): void
+    {
+        $this->handleBackstageQuality($item);
+        $this->handleBackstageSellIn($item);
+    }
+
+    private function handleNormalItems(Item $item): void
+    {
+        $this->handleNormalItemsQuality($item);
+        $this->handleNormalItemsSellIn($item);
+    }
+
     private function handleAgedBrieSellIn(Item $item): void
     {
         if ($item->name != 'Aged Brie') {
@@ -51,6 +69,19 @@ final class GildedRose
         }
     }
 
+    private function handleAgedBrieQuality(Item $item)
+    {
+        if ($item->name != 'Aged Brie') {
+            return;
+        }
+
+        if ($item->quality >= 50) {
+            return;
+        }
+
+        $item->quality = $item->quality + 1;
+    }
+
     private function handleBackstageSellIn(Item $item): void
     {
         if ($item->name != 'Backstage passes to a TAFKAL80ETC concert') {
@@ -64,6 +95,27 @@ final class GildedRose
         }
 
         $item->quality = $item->quality - $item->quality;
+    }
+
+    private function handleBackstageQuality(Item $item): void
+    {
+        if ($item->name != 'Backstage passes to a TAFKAL80ETC concert') {
+            return;
+        }
+
+        if ($item->quality >= 50) {
+            return;
+        }
+
+        $item->quality = $item->quality + 1;
+
+        if ($item->sellIn < 11 && $item->quality < 50) {
+            $item->quality = $item->quality + 1;
+        }
+
+        if ($item->sellIn < 6 && $item->quality < 50) {
+            $item->quality = $item->quality + 1;
+        }
     }
 
     private function handleNormalItemsSellIn(Item $item): void
@@ -98,57 +150,5 @@ final class GildedRose
         if ($item->quality > 0) {
             $item->quality = $item->quality - 1;
         }
-    }
-
-    private function handleBackstageQuality(Item $item): void
-    {
-        if ($item->name != 'Backstage passes to a TAFKAL80ETC concert') {
-            return;
-        }
-
-        if ($item->quality >= 50) {
-            return;
-        }
-
-        $item->quality = $item->quality + 1;
-
-        if ($item->sellIn < 11 && $item->quality < 50) {
-            $item->quality = $item->quality + 1;
-        }
-
-        if ($item->sellIn < 6 && $item->quality < 50) {
-            $item->quality = $item->quality + 1;
-        }
-    }
-
-    private function handleAgedBrieQuality(Item $item)
-    {
-        if ($item->name != 'Aged Brie') {
-            return;
-        }
-
-        if ($item->quality >= 50) {
-            return;
-        }
-
-        $item->quality = $item->quality + 1;
-    }
-
-    private function handleAgedBrie(Item $item): void
-    {
-        $this->handleAgedBrieQuality($item);
-        $this->handleAgedBrieSellIn($item);
-    }
-
-    private function handleBackstage(Item $item): void
-    {
-        $this->handleBackstageQuality($item);
-        $this->handleBackstageSellIn($item);
-    }
-
-    private function handleNormalItems(Item $item): void
-    {
-        $this->handleNormalItemsQuality($item);
-        $this->handleNormalItemsSellIn($item);
     }
 }
