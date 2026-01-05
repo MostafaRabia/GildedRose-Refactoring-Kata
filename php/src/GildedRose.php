@@ -25,8 +25,7 @@ final class GildedRose
 
             $this->handleBackstage($item);
 
-            $this->handleNormalItemsQuality($item);
-            $this->handleNormalItemsSellIn($item);
+            $this->handleNormalItems($item);
         }
     }
 
@@ -145,5 +144,11 @@ final class GildedRose
     {
         $this->handleBackstageQuality($item);
         $this->handleBackstageSellIn($item);
+    }
+
+    private function handleNormalItems(Item $item): void
+    {
+        $this->handleNormalItemsQuality($item);
+        $this->handleNormalItemsSellIn($item);
     }
 }
