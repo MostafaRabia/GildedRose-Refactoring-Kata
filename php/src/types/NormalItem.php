@@ -10,50 +10,50 @@ class NormalItem implements ItemInterface
 
     public function handle(): void
     {
-        $this->handleNormalItemsQuality($this->item);
-        $this->handleNormalItemsSellIn($this->item);
+        $this->handleNormalItemsQuality();
+        $this->handleNormalItemsSellIn();
     }
 
-    private function handleNormalItemsQuality(Item $item): void
+    private function handleNormalItemsQuality(): void
     {
-        if ($item->quality >= 50) {
+        if ($this->item->quality >= 50) {
             return;
         }
 
-        if ($item->quality <= 0) {
+        if ($this->item->quality <= 0) {
             return;
         }
 
-        $this->downgradeQuality($item);
+        $this->downgradeQuality();
     }
 
-    private function handleNormalItemsSellIn(Item $item): void
+    private function handleNormalItemsSellIn(): void
     {
-        $item->sellIn = $item->sellIn - 1;
+        $this->item->sellIn = $this->item->sellIn - 1;
 
-        if ($item->quality <= 0) {
+        if ($this->item->quality <= 0) {
             return;
         }
 
-        if ($item->sellIn >= 0) {
+        if ($this->item->sellIn >= 0) {
             return;
         }
 
-        $this->downgradeQuality($item);
+        $this->downgradeQuality();
     }
 
-    private function isConjured(Item $item): bool
+    private function isConjured(): bool
     {
-        return $item->name == 'Conjured Mana Cake';
+        return $this->item->name == 'Conjured Mana Cake';
     }
 
-    private function downgradeQuality(Item $item): void
+    private function downgradeQuality(): void
     {
-        $item->quality = max(0, $item->quality - $this->downgradeFactor($item));
+        $this->item->quality = max(0, $this->item->quality - $this->downgradeFactor());
     }
 
-    private function downgradeFactor(Item $item): int
+    private function downgradeFactor(): int
     {
-        return $this->isConjured($item) ? 2 : 1;
+        return $this->isConjured() ? 2 : 1;
     }
 }
