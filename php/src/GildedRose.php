@@ -64,6 +64,15 @@ final class GildedRose
         $this->handleNormalItemsSellIn($item);
     }
 
+    private function handleAgedBrieQuality(Item $item)
+    {
+        if ($item->quality >= 50) {
+            return;
+        }
+
+        $item->quality = $item->quality + 1;
+    }
+
     private function handleAgedBrieSellIn(Item $item): void
     {
         $item->sellIn = $item->sellIn - 1;
@@ -75,26 +84,6 @@ final class GildedRose
         if ($item->quality < 50) {
             $item->quality = $item->quality + 1;
         }
-    }
-
-    private function handleAgedBrieQuality(Item $item)
-    {
-        if ($item->quality >= 50) {
-            return;
-        }
-
-        $item->quality = $item->quality + 1;
-    }
-
-    private function handleBackstageSellIn(Item $item): void
-    {
-        $item->sellIn = $item->sellIn - 1;
-
-        if ($item->sellIn >= 0) {
-            return;
-        }
-
-        $item->quality = $item->quality - $item->quality;
     }
 
     private function handleBackstageQuality(Item $item): void
@@ -114,19 +103,15 @@ final class GildedRose
         }
     }
 
-    private function handleNormalItemsSellIn(Item $item): void
+    private function handleBackstageSellIn(Item $item): void
     {
         $item->sellIn = $item->sellIn - 1;
-
-        if ($item->quality <= 0) {
-            return;
-        }
 
         if ($item->sellIn >= 0) {
             return;
         }
 
-        $item->quality = $item->quality - 1;
+        $item->quality = $item->quality - $item->quality;
     }
 
     private function handleNormalItemsQuality(Item $item): void
@@ -136,6 +121,21 @@ final class GildedRose
         }
 
         if ($item->quality <= 0) {
+            return;
+        }
+
+        $item->quality = $item->quality - 1;
+    }
+
+    private function handleNormalItemsSellIn(Item $item): void
+    {
+        $item->sellIn = $item->sellIn - 1;
+
+        if ($item->quality <= 0) {
+            return;
+        }
+
+        if ($item->sellIn >= 0) {
             return;
         }
 
