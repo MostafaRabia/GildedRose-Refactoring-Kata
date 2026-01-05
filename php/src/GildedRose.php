@@ -135,5 +135,8 @@ final class GildedRose
 
     private function handleAgedBrieQuality(Item $item)
     {
+        if ($item->name != 'Aged Brie') {
+            return;
+        }
     }
 }
