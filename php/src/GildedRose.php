@@ -21,8 +21,7 @@ final class GildedRose
                 continue;
             }
 
-            $this->handleAgedBrieQuality($item);
-            $this->handleAgedBrieSellIn($item);
+            $this->handleAgedBrie($item);
 
             $this->handleBackstageQuality($item);
             $this->handleBackstageSellIn($item);
@@ -135,5 +134,11 @@ final class GildedRose
         }
 
         $item->quality = $item->quality + 1;
+    }
+
+    private function handleAgedBrie(Item $item): void
+    {
+        $this->handleAgedBrieQuality($item);
+        $this->handleAgedBrieSellIn($item);
     }
 }
