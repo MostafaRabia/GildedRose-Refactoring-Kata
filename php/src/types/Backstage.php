@@ -20,18 +20,18 @@ class Backstage implements ItemInterface
             return;
         }
 
-        $this->item->quality = $this->item->quality + 1;
+        $this->item->quality = min(50, $this->item->quality + 1);
 
         if ($this->item->quality >= 50) {
             return;
         }
 
         if ($this->item->sellIn < 11) {
-            $this->item->quality = $this->item->quality + 1;
+            $this->item->quality = min(50, $this->item->quality + 1);
         }
 
         if ($this->item->sellIn < 6) {
-            $this->item->quality = $this->item->quality + 1;
+            $this->item->quality = min(50, $this->item->quality + 1);
         }
     }
 
