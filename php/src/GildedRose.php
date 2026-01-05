@@ -17,6 +17,10 @@ final class GildedRose
     public function updateQuality(): void
     {
         foreach ($this->items as $item) {
+            if (!$this->isNotSlufuras($item)) {
+                continue;
+            }
+
             $this->handleQuality($item);
 
             $this->handleSellIn($item);
