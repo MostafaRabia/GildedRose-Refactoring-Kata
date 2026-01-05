@@ -62,7 +62,7 @@ final class GildedRose
 
         $this->handleAgedBrieSellIn($item);
         $this->handleBackstageSellIn($item);
-        $this->handleNormalItems($item);
+        $this->handleNormalItemsSellIn($item);
     }
 
     private function isSlufuras(Item $item): bool
@@ -90,7 +90,7 @@ final class GildedRose
         $item->quality = $item->quality - $item->quality;
     }
 
-    private function handleNormalItems(Item $item): void
+    private function handleNormalItemsSellIn(Item $item): void
     {
         if ($item->name == 'Aged Brie' or $item->name == 'Backstage passes to a TAFKAL80ETC concert') {
             return;
